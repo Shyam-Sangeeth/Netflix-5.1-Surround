@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 440px; height: 280px; overflow: hidden; position: relative;
+    background: radial-gradient(circle at 78% 50%, #1b3358 0%, #0f1d33 45%, #0a1322 100%);
+    font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; color: #fff;
+  }
+  .text { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); width: 205px; }
+  .big { font-size: 76px; font-weight: 800; line-height: 0.9; color: #ffb547; letter-spacing: -2px; }
+  .title { font-size: 25px; font-weight: 700; margin-top: 8px; line-height: 1.1; }
+  .sub { font-size: 14px; color: #a9bad3; margin-top: 10px; line-height: 1.35; }
+  svg { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="big">5.1</div>
+    <div class="title">Surround for Netflix</div>
+    <div class="sub">Full 5.1 audio in Microsoft Edge and the Windows Netflix app</div>
+  </div>
+  <!-- Listener at the centre of a 5.1 speaker layout -->
+  <svg width="200" height="240" viewBox="0 0 200 240">
+    <g fill="none" stroke="#4d8fe8" stroke-width="2">
+      <circle cx="100" cy="120" r="44" opacity="0.9"/>
+      <circle cx="100" cy="120" r="66" opacity="0.55"/>
+      <circle cx="100" cy="120" r="88" opacity="0.28"/>
+    </g>
+    <!-- listener -->
+    <circle cx="100" cy="108" r="13" fill="#dbe6f5"/>
+    <path d="M76 146 q24 -30 48 0 z" fill="#dbe6f5"/>
+    <!-- front left, centre, front right, surround left, surround right -->
+    <g fill="#ffb547" stroke="#0a1322" stroke-width="2">
+      <circle cx="55" cy="58" r="10"/>
+      <circle cx="100" cy="42" r="10"/>
+      <circle cx="145" cy="58" r="10"/>
+      <circle cx="28" cy="150" r="10"/>
+      <circle cx="172" cy="150" r="10"/>
+    </g>
+    <!-- subwoofer (.1) -->
+    <rect x="88" y="190" width="24" height="24" rx="5" fill="#ffb547" stroke="#0a1322" stroke-width="2"/>
+    <circle cx="100" cy="202" r="6" fill="#0a1322"/>
+  </svg>
+</body>
+</html>
