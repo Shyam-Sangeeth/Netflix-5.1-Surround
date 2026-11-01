@@ -29,10 +29,9 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 
 ### Method 1: Install from Edge Add-ons Store (Recommended)
 
-1. Visit the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons)
-2. Search for "5.1 Surround for Netflix" or "Netflix 5.1 Audio"
-3. Click **Get** to install the extension
-4. The extension will install automatically and be ready to use
+1. Open [5.1 Surround for Netflix](https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj) on the Edge Add-ons store
+2. Click **Get**, then **Add extension**
+3. The extension is ready to use. There's nothing to set up
 
 ### Method 2: Install from source (Developer mode)
 
