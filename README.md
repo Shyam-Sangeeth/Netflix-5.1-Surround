@@ -104,7 +104,7 @@ The extension replaces Netflix's player script with a patched copy, `cadmium-pla
 1. Download the new `cadmium-playercore-<version>.js` from Netflix (open a title in Edge, then find the file in the Network tab of DevTools).
 2. Run `node tools/patch-player.js <path-to-downloaded-file>`. This needs Node.js.
 3. Reload the extension in `edge://extensions/` and `chrome://extensions/`, and check that a 5.1 title plays in 5.1 in both browsers. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the audio format.
-4. To release, bump `version` in `manifest.json` and run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects.
+4. To release, bump `version` in `manifest.json` and run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects. It also removes the zips of earlier versions from `dist`, since each one is attached to its GitHub release.
 
 The script formats the download with Prettier and then makes these changes:
 

@@ -35,7 +35,17 @@ for (const f of [...files, ...referenced]) {
 const dist = path.join(root, "dist");
 fs.mkdirSync(dist, { recursive: true });
 const zip = path.join(dist, `Netflix-5.1-Surround-v${manifest.version}.zip`);
-fs.rmSync(zip, { force: true });
+
+// Remove the zips of earlier versions, and folders extracted from them; each is attached to its GitHub release.
+// The current version's zip is rebuilt below, and its extracted folder is kept, as a browser may be loading it.
+const current = `Netflix-5.1-Surround-v${manifest.version}`;
+for (const entry of fs.readdirSync(dist)) {
+  if (entry === current) continue;
+  if (/^Netflix-5\.1-Surround-v[\d.]+(\.zip)?$/.test(entry)) {
+    fs.rmSync(path.join(dist, entry), { recursive: true, force: true });
+    console.log(`Removed dist/${entry}`);
+  }
+}
 
 // Windows tar.exe is bsdtar, which writes a zip when the name ends in .zip (-a) with forward-slash entry names.
 const tar = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
