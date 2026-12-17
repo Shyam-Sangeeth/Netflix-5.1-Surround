@@ -50,7 +50,7 @@ Clone or download this repository, then follow steps 3 to 6 of Method 2, selecti
 
 The extension now appears in your extensions list:
 
-![The 5.1 Surround for Netflix card on edge://extensions, version 1.3.0, turned on](docs/screenshots/extension-installed.png)
+![The 5.1 Surround for Netflix card on edge://extensions, version 1.3.1, turned on](docs/screenshots/extension-installed.png)
 
 ## Usage
 
