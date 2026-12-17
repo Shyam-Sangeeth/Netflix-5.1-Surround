@@ -1,10 +1,10 @@
-# Netflix 5.1 Surround Sound for Edge
+# Netflix 5.1 Surround Sound for Edge and Chrome
 
-A Microsoft Edge browser extension that enables 5.1 surround sound audio playback on Netflix in both the Edge browser and Windows Netflix app.
+A browser extension for Microsoft Edge and Google Chrome that enables 5.1 surround sound on Netflix in Edge, Chrome and the Windows Netflix app.
 
 ## Overview
 
-Netflix typically limits audio playback to stereo (2.0) on desktop browsers and the Windows app, even if you have a surround sound system. This extension bypasses that limitation, allowing you to enjoy Netflix content with full 5.1 channel surround sound in Microsoft Edge browser and the Windows Netflix application.
+Netflix typically limits audio playback to stereo (2.0) on desktop browsers and the Windows app, even if you have a surround sound system. This extension bypasses that limitation, allowing you to enjoy Netflix content with full 5.1 channel surround sound in Microsoft Edge, Google Chrome and the Windows Netflix application.
 
 Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 
@@ -15,13 +15,13 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 ## Features
 
 - Enables 5.1 surround sound audio on Netflix
-- Works in both Microsoft Edge browser and Windows Netflix app
+- Works in Microsoft Edge, Google Chrome and the Windows Netflix app
 - Lightweight and easy to install
 - No configuration required
 
 ## Requirements
 
-- Microsoft Edge browser (Chromium-based) and/or Windows Netflix app
+- Microsoft Edge or Google Chrome, and/or the Windows Netflix app
 - Active Netflix subscription
 - 5.1 surround sound capable audio system or headphones
 
@@ -33,14 +33,18 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 2. Click **Get**, then **Add extension**
 3. The extension is ready to use. There's nothing to set up
 
-### Method 2: Install from source (Developer mode)
+### Method 2: Install from a GitHub release (Edge or Chrome)
 
-1. Download or clone this repository to your computer
-2. Extract the files to a permanent location on your computer
-3. Open Microsoft Edge and navigate to `edge://extensions/`
-4. Turn on **Developer mode** with the toggle in the bottom-left corner (1)
-5. Click **Load unpacked** at the top of the page (2)
-6. Select the extracted folder from step 2
+1. Download `Netflix-5.1-Surround-v<version>.zip` from the latest release on the [Releases page](https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix/releases)
+2. Extract it to a permanent location on your computer. The browser loads the extension from that folder, so don't delete or move it
+3. Open `edge://extensions/` in Edge or `chrome://extensions/` in Chrome
+4. Turn on **Developer mode**. In Edge the toggle is in the bottom-left corner (1); in Chrome it's in the top-right corner
+5. Click **Load unpacked** (2)
+6. Select the folder you extracted in step 2
+
+### Method 3: Install from source
+
+Clone or download this repository, then follow steps 3 to 6 of Method 2, selecting the repository folder.
 
 ![edge://extensions with Developer mode turned on and the Load unpacked button marked](docs/screenshots/load-unpacked.png)
 
@@ -50,7 +54,7 @@ The extension now appears in your extensions list:
 
 ## Usage
 
-Once installed, the extension works automatically in both platforms:
+Once installed, the extension works automatically in Edge, Chrome and the Windows Netflix app:
 
 ### In Microsoft Edge Browser
 
@@ -59,6 +63,12 @@ Once installed, the extension works automatically in both platforms:
 3. Press **Ctrl+Alt+Shift+D** during playback to show Netflix's stats overlay. The `Audio Track` line should say `Channels: 5.1`. Press the same keys again to hide it.
 
 ![Netflix stats overlay in Edge showing the patched player version and a 5.1 audio track](docs/screenshots/netflix-edge-5.1.png)
+
+### In Google Chrome
+
+1. Navigate to [Netflix](https://www.netflix.com) in Chrome
+2. Play any video with 5.1 audio support
+3. Press **Ctrl+Alt+Shift+D** during playback and check that the `Audio Track` line says `Channels: 5.1`
 
 ### In Windows Netflix App
 
@@ -76,14 +86,14 @@ The screenshots above are from *Extraction 2*, cropped to the player version and
 
 ### No 5.1 audio after installation
 
-- Ensure the extension is enabled in `edge://extensions/`
+- Ensure the extension is enabled in `edge://extensions/` or `chrome://extensions/`
 - Verify the Netflix content supports 5.1 audio (not all titles do)
 - Check that your audio system is properly configured for 5.1 output
 - Try refreshing the Netflix page or restarting the browser
 
 ### Extension not loading
 
-- Make sure Developer mode is enabled in Edge extensions settings
+- If you installed it unpacked, make sure Developer mode is still on in the browser's extensions page
 - If installed from source, verify the folder location hasn't been moved or deleted
 - Check the browser console for any error messages
 
@@ -94,6 +104,7 @@ The extension replaces Netflix's player script with a patched copy, `cadmium-pla
 1. Download the new `cadmium-playercore-<version>.js` from Netflix (open a title in Edge, then find the file in the Network tab of DevTools).
 2. Run `node tools/patch-player.js <path-to-downloaded-file>`. This needs Node.js.
 3. Reload the extension in `edge://extensions/` and check that a 5.1 title plays in 5.1. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the audio format.
+4. To release, bump `version` in `manifest.json` and run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects.
 
 The script formats the download with Prettier and then makes these changes:
 
@@ -120,4 +131,4 @@ Shyam Sangeeth
 
 ## Version
 
-1.3.0
+1.3.1

@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><!-- Source of icons/icon128.png: render at 128x128 with a transparent background. The art fills 96x96, as the Chrome Web Store asks. --><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head>
+<body>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><g transform="translate(16 16) scale(0.75)">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.5" stop-color="#e6e6e6"/><stop offset="0.5" stop-color="#cfcfcf"/>
+    </linearGradient>
+    <clipPath id="ring"><circle cx="64" cy="64" r="58"/></clipPath>
+  </defs>
+  <!-- speaker ring -->
+  <circle cx="64" cy="64" r="58" fill="none" stroke="#4f97dc" stroke-width="4"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#8fd6ff" stroke-width="4.5" stroke-linecap="round">
+    <path d="M45 28 Q64 18 83 28"/>
+    <path d="M51 37 Q64 31 77 37"/>
+    <path d="M25 50 Q19 66 25 82"/>
+    <path d="M35 55 Q31 66 35 77"/>
+    <path d="M103 50 Q109 66 103 82"/>
+    <path d="M93 55 Q97 66 93 77"/>
+  </g>
+  <!-- listener -->
+  <g clip-path="url(#ring)">
+    <circle cx="64" cy="64" r="19" fill="url(#body)"/>
+    <path d="M42 92 Q42 84 50 84 H78 Q86 84 86 92 V128 H42 Z" fill="url(#body)"/>
+  </g>
+  <!-- speakers -->
+  <g fill="#ffb21f" stroke="#f39a00" stroke-width="1.5">
+    <circle cx="64" cy="6" r="6.5"/>
+    <circle cx="23" cy="23" r="6.5"/>
+    <circle cx="105" cy="23" r="6.5"/>
+    <circle cx="6" cy="64" r="6.5"/>
+    <circle cx="122" cy="64" r="6.5"/>
+    <circle cx="23" cy="105" r="6.5"/>
+    <circle cx="105" cy="105" r="6.5"/>
+  </g>
+</g></svg>
+</body></html>

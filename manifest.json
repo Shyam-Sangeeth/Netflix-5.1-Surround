@@ -28,14 +28,15 @@
       }
     ]
   },
-  "description": "Enables 5.1 surround sound for Netflix in Microsoft Edge",
+  "description": "Enables 5.1 surround sound for Netflix in Microsoft Edge and Google Chrome",
   "host_permissions": [
     "*://assets.nflxext.com/*",
     "*://a.nflxso.net/*",
     "*://www.netflix.com/*"
   ],
   "icons": {
-    "48": "icons/icon.png"
+    "48": "icons/icon.png",
+    "128": "icons/icon128.png"
   },
   "name": "5.1 Surround for Netflix",
   "permissions": [
@@ -43,7 +44,7 @@
     "declarativeNetRequestWithHostAccess"
   ],
   "short_name": "Netflix 5.1",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "web_accessible_resources": [
     {
       "matches": ["*://www.netflix.com/*"],
