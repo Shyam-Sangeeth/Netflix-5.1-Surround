@@ -27,7 +27,7 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 
 ## Installation
 
-### Method 1: Install from Edge Add-ons Store (Recommended)
+### Method 1: Install from the Edge Add-ons store (Edge, recommended)
 
 1. Open [5.1 Surround for Netflix](https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj) on the Edge Add-ons store
 2. Click **Get**, then **Add extension**
@@ -94,7 +94,7 @@ The screenshots above are from *Extraction 2*, cropped to the player version and
 ### Extension not loading
 
 - If you installed it unpacked, make sure Developer mode is still on in the browser's extensions page
-- If installed from source, verify the folder location hasn't been moved or deleted
+- If you installed it unpacked, check that its folder hasn't been moved or deleted
 - Check the browser console for any error messages
 
 ## Updating the Netflix player
@@ -103,7 +103,7 @@ The extension replaces Netflix's player script with a patched copy, `cadmium-pla
 
 1. Download the new `cadmium-playercore-<version>.js` from Netflix (open a title in Edge, then find the file in the Network tab of DevTools).
 2. Run `node tools/patch-player.js <path-to-downloaded-file>`. This needs Node.js.
-3. Reload the extension in `edge://extensions/` and check that a 5.1 title plays in 5.1. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the audio format.
+3. Reload the extension in `edge://extensions/` and `chrome://extensions/`, and check that a 5.1 title plays in 5.1 in both browsers. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the audio format.
 4. To release, bump `version` in `manifest.json` and run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects.
 
 The script formats the download with Prettier and then makes these changes:
