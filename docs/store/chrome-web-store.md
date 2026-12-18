@@ -20,7 +20,7 @@ The extension collects no data and makes no network requests of its own.
 
 This extension is not affiliated with, endorsed by, or sponsored by Netflix, Inc.
 
-Source code: https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix
+Source code: https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround
 ```
 
 - **Category:** Entertainment
@@ -29,8 +29,8 @@ Source code: https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix
 - **Screenshots (1280x800):** `docs/store/screenshot-*.png`
 - **Small promo tile (440x280):** `docs/store/promo-tile-440x280.png`
 - **Marquee promo tile (1400x560):** `docs/store/promo-tile-1400x560.png`
-- **Homepage URL:** https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix
-- **Support URL:** https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix/issues
+- **Homepage URL:** https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround
+- **Support URL:** https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround/issues
 
 ## Privacy practices tab
 

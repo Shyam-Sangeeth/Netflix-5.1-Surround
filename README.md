@@ -35,7 +35,7 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 
 ### Method 2: Install from a GitHub release (Edge or Chrome)
 
-1. Download `Netflix-5.1-Surround-v<version>.zip` from the latest release on the [Releases page](https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix/releases)
+1. Download `Netflix-5.1-Surround-v<version>.zip` from the latest release on the [Releases page](https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround/releases)
 2. Extract it to a permanent location on your computer. The browser loads the extension from that folder, so don't delete or move it
 3. Open `edge://extensions/` in Edge or `chrome://extensions/` in Chrome
 4. Turn on **Developer mode**. In Edge the toggle is in the bottom-left corner (1); in Chrome it's in the top-right corner
