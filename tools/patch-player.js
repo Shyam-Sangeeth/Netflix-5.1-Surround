@@ -18,8 +18,14 @@ let code = execSync(`npx --yes prettier@3.3.3 --stdin-filepath player.js`, {
 });
 
 const patches = [
-  // 5.1 audio: request the HE-AAC 5.1 profile alongside the device's own list.
-  [/(\.concat\(\[`BIF240`, `BIF320`\]\)\s*\.filter\(Boolean\))(,)/, "$1\n                  .concat([`heaac-5.1-dash`])$2"],
+  // 5.1 audio: request the HE-AAC 5.1 profile alongside the device's own list, and drop xHE-AAC. On Windows the player
+  // asks for xHE-AAC (mp4a.40.42) for stereo, but the 5.1 tracks are HE-AAC (mp4a.40.5), so picking a stereo track
+  // during a 5.1 title changed the codec mid-stream and Netflix stopped with an error. With xHE-AAC dropped, stereo
+  // tracks come as HE-AAC too and switching tracks keeps the same codec.
+  [
+    /(\.concat\(\[`BIF240`, `BIF320`\]\)\s*\.filter\(Boolean\))(,)/,
+    "$1\n                  .filter((p) => p !== `xheaac-dash`)\n                  .concat([`heaac-5.1-dash`])$2",
+  ],
   // Buffering settings (introduced in v1.2.0).
   [/(maxPrebufSize: \[`maxPrebufSize`, )5e4\]/, "$145e3]"],
   [/(minPrebufSize: \[`minPrebufSize`, )5756\]/, "$17800]"],
