@@ -15,6 +15,7 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 ## Features
 
 - Enables 5.1 surround sound audio on Netflix
+- Lets you switch between 5.1 and stereo audio tracks while a title plays
 - Works in Microsoft Edge, Google Chrome and the Windows Netflix app
 - Lightweight and easy to install
 - No configuration required
@@ -27,13 +28,19 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 
 ## Installation
 
-### Method 1: Install from the Edge Add-ons store (Edge, recommended)
+### Method 1: Install from the Edge Add-ons store (Edge)
 
 1. Open [5.1 Surround for Netflix](https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj) on the Edge Add-ons store
 2. Click **Get**, then **Add extension**
 3. The extension is ready to use. There's nothing to set up
 
-### Method 2: Install from a GitHub release (Edge or Chrome)
+### Method 2: Install from the Chrome Web Store (Chrome)
+
+1. Open [5.1 Surround for Netflix](https://chromewebstore.google.com/detail/51-surround-for-netflix/cllnkgdfinglhhajmjnjohpinioklfde) on the Chrome Web Store
+2. Click **Add to Chrome**, then **Add extension**
+3. The extension is ready to use. There's nothing to set up
+
+### Method 3: Install from a GitHub release (Edge or Chrome)
 
 1. Download `Netflix-5.1-Surround-v<version>.zip` from the latest release on the [Releases page](https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround/releases)
 2. Extract it to a permanent location on your computer. The browser loads the extension from that folder, so don't delete or move it
@@ -42,9 +49,9 @@ Netflix's audio menu for *Extraction 2* in Edge, without and with the extension:
 5. Click **Load unpacked** (2)
 6. Select the folder you extracted in step 2
 
-### Method 3: Install from source
+### Method 4: Install from source
 
-Clone or download this repository, then follow steps 3 to 6 of Method 2, selecting the repository folder.
+Clone or download this repository, then follow steps 3 to 6 of Method 3, selecting the repository folder.
 
 ![edge://extensions with Developer mode turned on and the Load unpacked button marked](docs/screenshots/load-unpacked.png)
 
@@ -97,25 +104,33 @@ The screenshots above are from *Extraction 2*, cropped to the player version and
 - If you installed it unpacked, check that its folder hasn't been moved or deleted
 - Check the browser console for any error messages
 
+### Netflix error page after switching audio tracks
+
+- Update to version 1.3.3 or later. Earlier versions stopped playback when you picked a stereo track during a 5.1 title ([#3](https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround/issues/3))
+
+### More than one copy installed
+
+- Keep only one copy of the extension turned on. If you have a store copy and an unpacked copy, turn one of them off in `edge://extensions/` or `chrome://extensions/`
+
 ## Updating the Netflix player
 
 The extension replaces Netflix's player script with a patched copy, `cadmium-playercore.js`. When Netflix releases a new player, rebuild that copy:
 
-1. Download the new `cadmium-playercore-<version>.js` from Netflix (open a title in Edge, then find the file in the Network tab of DevTools).
+1. Find the current player version: the page source of [netflix.com/login](https://www.netflix.com/login) names it, as in `cadmium-playercore-6.0067.142.911.js`. Download that file from `https://assets.nflxext.com/player/html/ffe/cadmium-playercore-<version>.js`, or open a title in Edge and find it in the Network tab of DevTools.
 2. Run `node tools/patch-player.js <path-to-downloaded-file>`. This needs Node.js.
-3. Reload the extension in `edge://extensions/` and `chrome://extensions/`, and check that a 5.1 title plays in 5.1 in both browsers. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the audio format.
-4. To release, bump `version` in `manifest.json` and run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects. It also removes the zips of earlier versions from `dist`, since each one is attached to its GitHub release.
+3. Reload the extension in `edge://extensions/` and `chrome://extensions/`, and check in both browsers that a 5.1 title plays in 5.1, that you can switch to a stereo track and back without an error page, and that subtitles are normal size. Press Ctrl+Alt+Shift+D during playback to show Netflix's stats overlay, which lists the player version and the audio format.
+4. To release, bump `version` in `manifest.json` and under **Version** at the end of this README, then run `node tools/package.js`. It builds `dist/Netflix-5.1-Surround-v<version>.zip` for the stores and GitHub releases, containing only the files the extension needs, without the `_metadata` folder the browser creates, which the Chrome Web Store rejects. It also removes the zips of earlier versions from `dist`, since each one is attached to its GitHub release.
 
 The script formats the download with Prettier and then makes these changes:
 
-- Adds `heaac-5.1-dash` to the audio formats the player requests.
+- Adds `heaac-5.1-dash` to the audio formats the player requests, and removes `xheaac-dash`, so stereo and 5.1 tracks use the same codec and you can switch between them during playback.
 - Sets the buffering values used since version 1.2.0 (`maxPrebufSize`, `minPrebufSize`, `minRequiredBuffer`, `defaultThroughput`, `minInitVideoBitrate`, `minAcceptableVideoBitrate`, `paceRateSelectorAlgorithm` and `clientPacingParams`).
 
 If Netflix changes any of that code, the script stops and names the change it couldn't make, rather than writing a partly patched file.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+Contributions are welcome. Report a problem or suggest a change in [Issues](https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround/issues), or open a pull request.
 
 ## License
 

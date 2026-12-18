@@ -1,5 +1,7 @@
 # Chrome Web Store listing
 
+Listing: https://chromewebstore.google.com/detail/51-surround-for-netflix/cllnkgdfinglhhajmjnjohpinioklfde
+
 Text and answers for the Chrome Web Store developer dashboard. Upload `dist/Netflix-5.1-Surround-v<version>.zip`, built
 with `node tools/package.js`.
 
@@ -10,7 +12,7 @@ with `node tools/package.js`.
 ```
 Netflix plays only stereo audio in Chrome, even when the title has a 5.1 soundtrack. This extension makes the Netflix player ask for the 5.1 audio track, so you hear full 5.1 surround sound on a 5.1 speaker system or headphones.
 
-How it works: the extension replaces Netflix's player script with a copy that also requests the 5.1 (HE-AAC) audio format. Nothing else about Netflix changes, and there is nothing to set up.
+How it works: the extension replaces Netflix's player script with a copy that also requests the 5.1 (HE-AAC) audio format, and uses HE-AAC for stereo tracks too, so you can switch between 5.1 and stereo while a title plays. Nothing else about Netflix changes, and there is nothing to set up.
 
 To check it's working, press Ctrl+Alt+Shift+D while a title plays. Netflix's stats overlay opens, and its Audio Track line should say Channels: 5.1. Not every title has 5.1 audio.
 
